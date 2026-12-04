@@ -27,3 +27,9 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Studio Stark — editing content
+- Your details and contact links: `src/data/siteConfig.ts` (empty values stay hidden).
+- Portrait: put your photo at `public/media/portrait.jpg`.
+- Projects: add entries to `src/data/rawFootage.ts`, `originalProjects.ts`, `aiProjects.ts`, `photography.ts`, `graphicDesign.ts`, `marketingProjects.ts`. Media goes in `public/media/<category>/` or use a full URL.
+- Tool proficiency labels: set `level` in `src/data/tools.ts`.

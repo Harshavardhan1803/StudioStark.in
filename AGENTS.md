@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Static frontend only: no backend, database or auth (user's brief). All content lives in `src/data/*.ts`.
+- Portfolio entries reference media paths (`/media/...` under `public/media/<category>/`) or external URLs; never embed media in components.
+- Never invent projects, contact details, bio facts or tool proficiency; empty data shows "Project coming soon" / hidden links.
