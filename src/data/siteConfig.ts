@@ -1,3 +1,5 @@
+import aboutPortrait from "@/assets/studio_stark_about_portrait.jpg.asset.json";
+
 /**
  * Edit your personal details here. Leave a value empty ("") to hide it on the site.
  * Nothing here is invented — fill in your real information.
@@ -8,8 +10,8 @@ export const siteConfig = {
   category: "Creative Digital Studio",
   intro:
     "An independent creative studio for video editing, AI-generated films, photography, design and digital marketing — crafted with care, finished with precision.",
-  /** Put your photo at public/media/portrait.jpg (or change this path). */
-  portrait: "/media/portrait.jpg",
+  /** Portrait shown on the About page. */
+  portrait: aboutPortrait.url,
   ownerName: "",
   available: true,
   availabilityText: "Available for new projects",
