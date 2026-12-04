@@ -134,8 +134,8 @@ h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: -0.02em; }
 @utility orb { background: var(--gradient-orb); border-radius: 9999px; box-shadow: var(--shadow-soft); }
 @utility orb-light { background: var(--gradient-orb-light); border-radius: 9999px; box-shadow: var(--shadow-soft); }
 
-@keyframes float-slow { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,-18px,0) rotate(6deg); } }
-@utility animate-float { animation: float-slow 9s ease-in-out infinite; }
+@keyframes float-slow { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,-12px,0) rotate(4deg); } }
+@utility animate-float { animation: float-slow 9s ease-in-out infinite; will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
