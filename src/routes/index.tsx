@@ -1,9 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Portrait } from "@/components/site/Portrait";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import heroImg from "@/assets/studio_stark_hero_portrait.jpg.asset.json";
 import { Reveal, SectionHeading } from "@/components/site/Reveal";
-import { Shapes } from "@/components/site/Shapes";
 import { galleries } from "@/data/portfolio";
 import { processSteps } from "@/data/skills";
 import { siteConfig } from "@/data/siteConfig";
@@ -25,43 +23,32 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="relative overflow-hidden">
-        <Shapes />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-10 md:pt-16 lg:grid-cols-[1.2fr_1fr]">
-          <div>
-            {siteConfig.available && (
-              <p className="mb-8 inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-muted-foreground shadow-card">
-                <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent" /><span className="relative inline-flex h-2 w-2 rounded-full bg-primary" /></span>
-                {siteConfig.availabilityText}
-              </p>
-            )}
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="text-5xl font-light leading-[0.98] text-foreground sm:text-6xl md:text-7xl xl:text-8xl"
+      <section className="relative overflow-hidden bg-background">
+        <img src={heroImg.url} alt="Studio Stark portrait with film reels and sage shapes" width={903} height={847} fetchPriority="high"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[56%] object-cover object-left lg:block" />
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-[44%] hidden w-[18%] bg-linear-to-r from-background to-transparent lg:block" />
+        <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pb-12 pt-32">
+          <div className="max-w-2xl">
+            <p className="mb-6 text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground">Video Editor &nbsp;•&nbsp; AI Creator &nbsp;•&nbsp; Digital Designer</p>
+            <h1
+              className="font-serif text-5xl leading-[0.95] text-foreground sm:text-6xl md:text-7xl xl:text-8xl"
             >
-              Where <em className="text-muted-foreground">Creativity</em> Meets Technology.
-            </motion.h1>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.8 }}
-              className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              {siteConfig.intro}
-            </motion.p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/portfolio" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-primary-foreground transition-transform hover:-translate-y-0.5">
+              Where <em className="text-primary/70">Creativity</em><br />Meets Technology.
+            </h1>
+            <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80">
+              Crafting visual stories, cinematic experiences and digital identities through creativity and technology.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link to="/portfolio" className="inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4 text-primary-foreground shadow-card transition-transform hover:-translate-y-0.5">
                 Explore My Work <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link to="/contact" className="inline-flex items-center gap-2 rounded-full border border-primary/30 px-7 py-4 text-foreground transition-colors hover:bg-secondary">
-                Contact
+              <Link to="/contact" className="inline-flex items-center gap-3 rounded-full border border-foreground/40 px-8 py-4 text-foreground transition-colors hover:bg-secondary">
+                Get in Touch <Mail className="h-4 w-4" />
               </Link>
             </div>
           </div>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="relative mx-auto w-full max-w-md">
-            <div className="orb absolute -left-8 -top-8 h-24 w-24 animate-float" aria-hidden />
-            <Portrait priority className="aspect-[4/5] w-full" />
-            <div className="absolute -bottom-6 -right-4 rounded-3xl bg-card px-6 py-4 shadow-card">
-              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{siteConfig.category}</p>
-              <p className="font-serif text-xl">{siteConfig.brand}</p>
-            </div>
-          </motion.div>
+          <img src={heroImg.url} alt="" aria-hidden className="mt-12 w-full rounded-[2rem] object-cover lg:hidden" />
+          <p className="mt-16 font-serif text-lg italic text-muted-foreground">Let's Create Something Amazing Together.</p>
         </div>
       </section>
 

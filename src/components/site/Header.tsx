@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Zap } from "lucide-react";
 import { useState } from "react";
 
 export const navItems = [
@@ -14,8 +14,12 @@ export const navItems = [
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-serif text-xl text-foreground">
-      <span className="orb h-7 w-7" aria-hidden /> Studio Stark
+    <Link to="/" className="flex items-center gap-4 text-foreground">
+      <span className="flex items-center gap-2 text-xl font-bold uppercase tracking-wide">
+        <Zap className="h-8 w-8 -skew-x-12 fill-primary text-primary" aria-hidden /> Studio Stark
+      </span>
+      <span className="hidden h-8 w-px bg-foreground/30 sm:block" aria-hidden />
+      <span className="hidden text-xs uppercase tracking-[0.25em] text-muted-foreground sm:block">Creative Portfolio</span>
     </Link>
   );
 }
@@ -23,10 +27,10 @@ export function Logo() {
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-md">
+    <header className="absolute inset-x-0 top-0 z-40">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
         <Logo />
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden">
           {navItems.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
               className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground">
@@ -34,12 +38,12 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <button className="rounded-full p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>
+        <button className="flex h-14 w-14 items-center justify-center rounded-full border border-foreground/20 bg-background/60 backdrop-blur-md" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>
           {open ? <X /> : <Menu />}
         </button>
       </div>
       {open && (
-        <nav className="flex flex-col gap-1 px-6 pb-6 lg:hidden">
+        <nav className="mx-6 ml-auto flex max-w-xs flex-col gap-1 rounded-3xl bg-card p-4 shadow-card">
           {navItems.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
               className="rounded-2xl px-4 py-3 text-lg font-serif data-[status=active]:bg-secondary">{n.label}</Link>
