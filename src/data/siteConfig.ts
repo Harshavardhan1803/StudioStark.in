@@ -21,10 +21,18 @@ export const siteConfig = {
   ],
   interests: ["Cinematic storytelling", "AI filmmaking", "Colour grading", "Brand identity", "Short-form content"],
   contact: {
-    email: "",
-    instagram: "",
-    linkedin: "",
+    email: "harshacreations14@gmail.com",
+    instagram: "https://www.instagram.com/_stark_ig._/",
+    linkedin: "https://www.linkedin.com/in/harsha-vardhan-321300312/",
     /** International format without + or spaces, e.g. 919876543210 */
     whatsapp: "",
+  },
+  location: "Open to opportunities in Chennai, Bengaluru and Hyderabad.",
+  contactPage: {
+    heading: "Let’s Create Something Together.",
+    intro: "Have a project in mind or looking for a creative professional for your team?",
+    openTo:
+      "I’m open to opportunities in video editing, content creation, videography, social media and digital media.",
+    closing: "Let’s turn ideas into visual stories.",
   },
 };
