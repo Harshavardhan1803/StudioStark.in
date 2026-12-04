@@ -8,7 +8,7 @@ describe("Contact details", () => {
     const byLabel: Record<string, { href: string; value: string }> = {};
     for (const link of contactLinks()) byLabel[link.label] = link;
 
-    expect(byLabel["Email"]?.href).toBe("mailto:harshacreations14@gmail.com");
+    expect(byLabel["Email"]?.href).toBe("mailto:harshav5c9@gmail.com");
     expect(byLabel["Instagram"]?.href).toBe("https://www.instagram.com/_stark_ig._/");
     expect(byLabel["Instagram"]?.value).toBe("@_stark_ig._");
     expect(byLabel["LinkedIn"]?.href).toBe("https://www.linkedin.com/in/harsha-vardhan-321300312/");

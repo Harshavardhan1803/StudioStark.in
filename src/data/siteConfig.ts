@@ -21,7 +21,7 @@ export const siteConfig = {
   ],
   interests: ["Cinematic storytelling", "AI filmmaking", "Colour grading", "Brand identity", "Short-form content"],
   contact: {
-    email: "harshacreations14@gmail.com",
+    email: "harshav5c9@gmail.com",
     instagram: "https://www.instagram.com/_stark_ig._/",
     linkedin: "https://www.linkedin.com/in/harsha-vardhan-321300312/",
     /** International format without + or spaces, e.g. 919876543210 */
