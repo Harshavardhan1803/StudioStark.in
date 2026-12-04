@@ -33,3 +33,4 @@ use the editor.
 - Static frontend only: no backend, database or auth (user's brief). All content lives in `src/data/*.ts`.
 - Portfolio entries reference media paths (`/media/...` under `public/media/<category>/`) or external URLs; never embed media in components.
 - Never invent projects, contact details, bio facts or tool proficiency; empty data shows "Project coming soon" / hidden links.
+- Motion: framer-motion for page/route entrances (keyed on pathname in __root, entrance only, no exit delay) and reveals; CSS keyframes/`press` utility for loops and button feedback — transform/opacity only, reduced-motion respected via MotionConfig + CSS media query. No React Three Fiber (CSS shapes suffice; keeps bundle light).

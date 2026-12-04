@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { useEffect, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import heroImg from "@/assets/studio_stark_hero_portrait.jpg.asset.json";
 import { Reveal, SectionHeading } from "@/components/site/Reveal";
@@ -40,10 +42,10 @@ function Index() {
               Crafting visual stories, cinematic experiences and digital identities through creativity and technology.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/portfolio" className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-primary-foreground shadow-card transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring active:translate-y-0 sm:px-8">
+              <Link to="/portfolio" className="group inline-flex items-center gap-3 press rounded-full bg-primary px-7 py-4 text-primary-foreground shadow-card hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring  sm:px-8">
                 Explore My Work <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-              <Link to="/contact" className="group inline-flex items-center gap-3 rounded-full border border-foreground/40 bg-background/40 px-7 py-4 text-foreground backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring active:translate-y-0 sm:px-8">
+              <Link to="/contact" className="group inline-flex items-center gap-3 rounded-full border border-foreground/40 bg-background/40 px-7 py-4 text-foreground backdrop-blur-sm press hover:border-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring  sm:px-8">
                 Get in Touch <Mail className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" />
               </Link>
             </div>
@@ -96,18 +98,54 @@ function Index() {
   );
 }
 
-/** Subtle floating sage shapes and film strips over the hero (CSS only, off when reduced motion is on). */
+/** Floating sage shapes and film strips: CSS float loop + mouse parallax (desktop) + scroll drift. Kept clear of headline and face. */
 function HeroMotion() {
+  const reduce = useReducedMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 60, damping: 20 });
+  const sy = useSpring(my, { stiffness: 60, damping: 20 });
+  const { scrollY } = useScroll();
+  useEffect(() => {
+    if (reduce || !window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      mx.set(e.clientX / window.innerWidth - 0.5);
+      my.set(e.clientY / window.innerHeight - 0.5);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [reduce, mx, my]);
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="orb animate-float absolute bottom-[6%] left-[3%] hidden h-12 w-12 opacity-80 lg:block" />
-      <div className="orb-light animate-float absolute right-[4%] top-[14%] hidden h-24 w-24 opacity-80 [animation-delay:-3s] lg:block" />
-      <div className="orb animate-float absolute bottom-[12%] right-[46%] hidden h-8 w-8 [animation-delay:-5s] lg:block" />
-      <div className="animate-float absolute bottom-[8%] right-[6%] hidden lg:block [animation-delay:-2s] [animation-duration:12s]">
-        <FilmStrip className="h-10 w-52 -rotate-12" />
-      </div>
+      <div className="animate-ambient absolute -left-[10%] top-[10%] h-[60vh] w-[45vw] rounded-full bg-secondary/50 blur-3xl" />
+      <Layer depth={14} sx={sx} sy={sy} scroll={scrollY} speed={-0.08} className="bottom-[3%] left-[32%] hidden lg:block">
+        <div className="orb animate-float h-12 w-12 opacity-80" />
+      </Layer>
+      <Layer depth={30} sx={sx} sy={sy} scroll={scrollY} speed={-0.2} className="right-[4%] top-[14%] hidden lg:block">
+        <div className="orb-light animate-float h-24 w-24 opacity-80 [animation-delay:-3s]" />
+      </Layer>
+      <Layer depth={22} sx={sx} sy={sy} scroll={scrollY} speed={-0.14} className="bottom-[12%] right-[46%] hidden lg:block">
+        <div className="orb animate-float h-8 w-8 [animation-delay:-5s]" />
+      </Layer>
+      <Layer depth={10} sx={sx} sy={sy} scroll={scrollY} speed={-0.05} className="bottom-[22%] left-[38%] hidden xl:block">
+        <div className="animate-float h-10 w-16 rotate-12 rounded-[50%_50%_45%_55%/60%_40%_60%_40%] bg-card shadow-soft [animation-delay:-4s] [animation-duration:13s]" />
+      </Layer>
+      <Layer depth={40} sx={sx} sy={sy} scroll={scrollY} speed={-0.25} className="bottom-[8%] right-[6%] hidden lg:block">
+        <div className="animate-float [animation-delay:-2s] [animation-duration:12s]"><FilmStrip className="h-10 w-52 -rotate-12" /></div>
+      </Layer>
+      <div className="orb-light animate-float absolute -right-6 bottom-[4%] h-16 w-16 opacity-70 lg:hidden" />
     </div>
   );
+}
+
+function Layer({ depth, sx, sy, scroll, speed, className, children }: {
+  depth: number; sx: MotionValue<number>; sy: MotionValue<number>; scroll: MotionValue<number>; speed: number; className: string; children: ReactNode;
+}) {
+  const x = useTransform(sx, (v) => v * depth);
+  const mouseY = useTransform(sy, (v) => v * depth);
+  const scrollOffset = useTransform(scroll, (v) => v * speed);
+  const y = useTransform([mouseY, scrollOffset], ([a, b]) => (a as number) + (b as number));
+  return <motion.div style={{ x, y }} className={`absolute ${className}`}>{children}</motion.div>;
 }
 
 function FilmStrip({ className }: { className?: string }) {

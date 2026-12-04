@@ -43,7 +43,7 @@ function Portfolio() {
       <div className="mt-12 flex gap-2 overflow-x-auto pb-2">
         {galleries.map((g) => (
           <button key={g.id} onClick={() => navigate({ search: { gallery: g.id } })}
-            className={`shrink-0 rounded-full px-5 py-3 text-sm transition-colors ${g.id === gallery.id ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:text-foreground"}`}>
+            className={`press shrink-0 rounded-full px-5 py-3 text-sm ${g.id === gallery.id ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:text-foreground"}`}>
             <span className="mr-2 font-serif">{g.letter}</span>{g.title}
           </button>
         ))}
@@ -55,7 +55,7 @@ function Portfolio() {
         <div className="mt-6 flex flex-wrap gap-2">
           {["All", ...gallery.subcategories].map((s) => (
             <button key={s} onClick={() => navigate({ search: s === "All" ? { gallery: gallery.id } : { gallery: gallery.id, sub: s } })}
-              className={`rounded-full border px-4 py-2 text-sm transition-colors ${s === sub ? "border-primary bg-background text-foreground" : "border-transparent text-muted-foreground hover:bg-background/60"}`}>
+              className={`press rounded-full border px-4 py-2 text-sm ${s === sub ? "border-primary bg-background text-foreground" : "border-transparent text-muted-foreground hover:bg-background/60"}`}>
               {s}
             </button>
           ))}

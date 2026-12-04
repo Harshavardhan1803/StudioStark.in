@@ -36,7 +36,7 @@ function Contact() {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="group flex items-center justify-between gap-4 rounded-[2rem] bg-card p-8 shadow-card transition-transform hover:-translate-y-1"
+            className="group flex items-center justify-between gap-4 rounded-[2rem] bg-card p-8 shadow-card press"
           >
             <span className="flex min-w-0 items-center gap-4">
               <Icon className="h-6 w-6 shrink-0 text-muted-foreground" />

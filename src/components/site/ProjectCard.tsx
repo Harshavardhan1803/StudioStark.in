@@ -8,18 +8,21 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p:
   const isVideo = project.projectType === "video";
   return (
     <motion.button
-      layout
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -6 }}
+      whileTap={{ scale: 0.98 }}
       exit={{ opacity: 0, scale: 0.96 }}
       onClick={() => onOpen(project)}
       onMouseEnter={() => { void vid.current?.play().catch(() => {}); }}
       onMouseLeave={() => { if (vid.current) { vid.current.pause(); vid.current.currentTime = 0; } }}
-      className="group overflow-hidden rounded-[1.75rem] bg-card text-left shadow-card transition-transform duration-500 hover:-translate-y-1"
+      className="group overflow-hidden rounded-[1.75rem] bg-card text-left shadow-card transition-shadow duration-500 hover:shadow-soft"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
         {isVideo && project.media && !project.thumbnail ? (
-          <video ref={vid} src={project.media} muted playsInline preload="metadata" className="h-full w-full object-cover" />
+          <video ref={vid} src={project.media} muted playsInline preload="metadata" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : project.thumbnail ? (
           <img src={project.thumbnail} alt={project.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
@@ -32,7 +35,7 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p:
         )}
       </div>
       <div className="p-6">
-        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{project.subcategory}</p>
+        <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground"><span aria-hidden className="h-px w-4 bg-accent transition-all duration-500 group-hover:w-8 group-hover:bg-primary" />{project.subcategory}</p>
         <h3 className="mt-2 text-2xl text-foreground">{project.title}</h3>
         <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{project.description}</p>
         {project.tools.length > 0 && (

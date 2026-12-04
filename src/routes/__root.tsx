@@ -11,7 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import { MotionConfig } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import appCss from "../styles.css?url";
@@ -126,7 +126,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const isHome = useRouterState({ select: (s) => s.location.pathname === "/" });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -134,7 +135,10 @@ function RootComponent() {
       <MotionConfig reducedMotion="user">
         <Header />
         <main className={isHome ? undefined : "pt-24"}>
-          <Outlet />
+          <motion.div key={pathname} initial={{ opacity: 0, y: 16, scale: 0.99 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+            <Outlet />
+          </motion.div>
         </main>
         <Footer />
       </MotionConfig>

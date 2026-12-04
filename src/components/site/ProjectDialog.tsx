@@ -5,7 +5,7 @@ import { BeforeAfter } from "./BeforeAfter";
 export function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
   return (
     <Dialog open={!!project} onOpenChange={(o) => { if (!o) onClose(); }}>
-      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto rounded-3xl bg-card p-0">
+      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto rounded-3xl bg-card p-0 duration-500 data-[state=open]:zoom-in-90 data-[state=open]:slide-in-from-bottom-4">
         {project && (
           <>
             <div className="bg-secondary">
