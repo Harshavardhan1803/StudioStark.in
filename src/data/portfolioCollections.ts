@@ -1,7 +1,7 @@
 /** Each null is a temporary placeholder awaiting that category's own Drive folder. */
 export const portfolioCollections = {
   "video-editing": { action: "Explore Edited Videos", folderUrl: "https://drive.google.com/drive/folders/1LrCsUclDXWCj3dFzjcyTFkKDC-4MRXNd?usp=sharing" },
-  "ai-video": { action: "Explore AI Creations", folderUrl: null },
+  "ai-video": { action: "Explore AI Creations", folderUrl: "https://drive.google.com/drive/folders/18mU3B0AFh1gXyxhChGPH5o4v88dfs6kb?usp=sharing" },
   photography: { action: "Explore Photography & Colour Grading", folderUrl: null },
   design: { action: "Explore Graphic & Product Design", folderUrl: null },
   marketing: { action: "Explore Content & Marketing", folderUrl: null },

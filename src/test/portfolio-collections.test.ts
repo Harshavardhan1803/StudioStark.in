@@ -6,6 +6,8 @@ import type { Project } from "@/data/types";
 
 const ids: GalleryId[] = ["video-editing", "ai-video", "photography", "design", "marketing"];
 const videoEditingFolder = "https://drive.google.com/drive/folders/1LrCsUclDXWCj3dFzjcyTFkKDC-4MRXNd?usp=sharing";
+const aiVideoFolder = "https://drive.google.com/drive/folders/18mU3B0AFh1gXyxhChGPH5o4v88dfs6kb?usp=sharing";
+const configuredIds: GalleryId[] = ["video-editing", "ai-video"];
 const project: Project = {
   id: "test-edit", title: "Test edit", category: "video-editing", subcategory: "Edited Videos",
   projectType: "video", description: "", tools: [], before: "/before.jpg", after: "/after.jpg",
@@ -23,13 +25,17 @@ describe("Independent portfolio collections", () => {
     expect(portfolioCollections["video-editing"].folderUrl).toBe(videoEditingFolder);
     expect(collectionUrl("video-editing")).toBe(videoEditingFolder);
   });
-  it.each(ids.filter((id) => id !== "video-editing"))("leaves %s inactive until its own folder link is provided", (id) => {
+  it("opens the AI creations collection in its own Drive folder", () => {
+    expect(portfolioCollections["ai-video"].folderUrl).toBe(aiVideoFolder);
+    expect(collectionUrl("ai-video")).toBe(aiVideoFolder);
+  });
+  it.each(ids.filter((id) => !configuredIds.includes(id)))("leaves %s inactive until its own folder link is provided", (id) => {
     expect(portfolioCollections[id].folderUrl).toBeNull();
     expect(collectionUrl(id)).toBeNull();
   });
-  it("sends edited videos to Drive only, keeping the other four categories on the site", () => {
-    expect(isCollectionOnly("video-editing")).toBe(true);
-    expect(ids.filter((id) => !isCollectionOnly(id))).toEqual(["ai-video", "photography", "design", "marketing"]);
+  it("sends Drive-only categories to Drive, keeping the rest on the site", () => {
+    expect(ids.filter((id) => isCollectionOnly(id))).toEqual(configuredIds);
+    expect(ids.filter((id) => !isCollectionOnly(id))).toEqual(["photography", "design", "marketing"]);
   });
   it.each(ids)("resolves only %s's own collection", (id) => {
     expect(collectionUrl(id, configured())).toBe(`https://drive.google.com/drive/folders/test-${id}`);
@@ -47,8 +53,8 @@ describe("Independent portfolio collections", () => {
   });
   it.each(["#", "https://example.com/folder", "javascript:alert(1)", "https://drive.google.com/file/d/test/view"])("rejects invalid destination %s", (value) => {
     const config = configured();
-    config["video-editing"].folderUrl = value;
-    expect(collectionUrl("video-editing", config)).toBeNull();
+    config["ai-video"].folderUrl = value;
+    expect(collectionUrl("ai-video", config)).toBeNull();
   });
   it("rejects reused folders even with different sharing parameters", () => {
     const config = configured();
