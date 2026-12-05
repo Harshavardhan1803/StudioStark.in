@@ -8,6 +8,7 @@ import { ProjectDialog } from "@/components/site/ProjectDialog";
 import { SectionHeading } from "@/components/site/Reveal";
 import { galleries } from "@/data/portfolio";
 import { collectionUrl, portfolioCollections } from "@/data/portfolioCollections";
+import { isCollectionOnly } from "@/data/projectRules";
 import type { Project } from "@/data/types";
 
 export const Route = createFileRoute("/portfolio")({
@@ -38,7 +39,8 @@ function Portfolio() {
   if (!gallery) return null;
   const collection = portfolioCollections[gallery.id];
   const href = collectionUrl(gallery.id);
-  const sub = search.sub && gallery.subcategories.includes(search.sub) ? search.sub : "All";
+  const collectionOnly = isCollectionOnly(gallery.id);
+  const sub = !collectionOnly && search.sub && gallery.subcategories.includes(search.sub) ? search.sub : "All";
   const visible = sub === "All" ? gallery.projects : gallery.projects.filter((p) => p.subcategory === sub);
   const emptySubs = sub === "All" ? gallery.subcategories.filter((s) => !gallery.projects.some((p) => p.subcategory === s)) : visible.length ? [] : [sub];
 
@@ -74,24 +76,30 @@ function Portfolio() {
             </>
           )}
         </div>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {["All", ...gallery.subcategories].map((s) => (
-            <Button key={s} variant="ghost" aria-pressed={s === sub} onClick={() => navigate({ search: s === "All" ? { gallery: gallery.id } : { gallery: gallery.id, sub: s } })}
-              className={`press h-auto max-w-full whitespace-normal rounded-full border px-4 py-2 text-sm ${s === sub ? "border-primary bg-background text-foreground" : "border-transparent text-muted-foreground hover:bg-background/60"}`}>
-              {s}
-            </Button>
-          ))}
-        </div>
+        {!collectionOnly && (
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["All", ...gallery.subcategories].map((s) => (
+              <Button key={s} variant="ghost" aria-pressed={s === sub} onClick={() => navigate({ search: s === "All" ? { gallery: gallery.id } : { gallery: gallery.id, sub: s } })}
+                className={`press h-auto max-w-full whitespace-normal rounded-full border px-4 py-2 text-sm ${s === sub ? "border-primary bg-background text-foreground" : "border-transparent text-muted-foreground hover:bg-background/60"}`}>
+                {s}
+              </Button>
+            ))}
+          </div>
+        )}
       </div>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {visible.map((p) => <ProjectCard key={p.id} project={p} onOpen={setOpen} />)}
-        </AnimatePresence>
-        {emptySubs.map((s) => <ComingSoon key={s} label={s} />)}
-      </div>
+      {!collectionOnly && (
+        <>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {visible.map((p) => <ProjectCard key={p.id} project={p} onOpen={setOpen} />)}
+            </AnimatePresence>
+            {emptySubs.map((s) => <ComingSoon key={s} label={s} />)}
+          </div>
 
-      <ProjectDialog project={open} onClose={() => setOpen(null)} />
+          <ProjectDialog project={open} onClose={() => setOpen(null)} />
+        </>
+      )}
     </div>
   );
 }

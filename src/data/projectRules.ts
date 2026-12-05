@@ -1,4 +1,13 @@
+import type { GalleryId } from "./portfolioCollections";
 import type { Project } from "./types";
+
+/** Categories whose work is viewed in their own Google Drive collection instead of on the site. */
+const collectionOnlyGalleries: GalleryId[] = ["video-editing"];
+
+/** True when a gallery's work lives entirely in its Drive collection: no filters, no embedded media. */
+export function isCollectionOnly(id: string): boolean {
+  return collectionOnlyGalleries.some((galleryId) => galleryId === id);
+}
 
 export function projectsForGallery(id: string, projects: Project[]): Project[] {
   return projects.filter((project) => project.category === id && (
