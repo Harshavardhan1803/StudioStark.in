@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { Project } from "@/data/types";
+import { canShowComparison } from "@/data/projectRules";
 import { BeforeAfter } from "./BeforeAfter";
 
 export function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
@@ -9,7 +10,7 @@ export function ProjectDialog({ project, onClose }: { project: Project | null; o
         {project && (
           <>
             <div className="bg-secondary">
-              {project.before && project.after ? (
+              {canShowComparison(project) && project.before && project.after ? (
                 <BeforeAfter before={project.before} after={project.after} alt={project.title} />
               ) : project.projectType === "video" && project.media ? (
                 <video src={project.media} poster={project.thumbnail} controls playsInline preload="metadata" className="aspect-video w-full bg-primary" />

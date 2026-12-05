@@ -6,7 +6,7 @@ export interface Project {
   title: string;
   /** Top-level gallery id, see portfolio.ts */
   category: string;
-  /** Sub-gallery inside the category, e.g. "Raw Footage" */
+  /** Sub-gallery inside the category, e.g. "Edited Videos" */
   subcategory: string;
   projectType: MediaKind;
   description: string;

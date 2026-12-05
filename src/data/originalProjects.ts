@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 /**
  * Edited Videos — finished editing projects.
- * Add `before` / `after` image paths to show a comparison slider.
+ * Completed edits only. Raw footage and comparison sliders are not shown here.
  * Example:
  * {
  *   id: "edit-travel-film",
