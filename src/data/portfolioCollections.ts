@@ -2,7 +2,7 @@
 export const portfolioCollections = {
   "video-editing": { action: "Explore Edited Videos", folderUrl: "https://drive.google.com/drive/folders/1LrCsUclDXWCj3dFzjcyTFkKDC-4MRXNd?usp=sharing" },
   "ai-video": { action: "Explore AI Creations", folderUrl: "https://drive.google.com/drive/folders/18mU3B0AFh1gXyxhChGPH5o4v88dfs6kb?usp=sharing" },
-  photography: { action: "Explore Photography & Colour Grading", folderUrl: null },
+  photography: { action: "Explore Photography & Colour Grading", folderUrl: "https://drive.google.com/drive/folders/1OuZuSd2o9D9sXNYu2qEUvfIYEpUb9T5l?usp=sharing" },
   design: { action: "Explore Graphic & Product Design", folderUrl: null },
   marketing: { action: "Explore Content & Marketing", folderUrl: null },
 } satisfies Record<string, { action: string; folderUrl: string | null }>;

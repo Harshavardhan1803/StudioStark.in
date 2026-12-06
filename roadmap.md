@@ -5,4 +5,5 @@
 - [x] Verify collection isolation, placeholder behavior and desktop/mobile navigation.
 - [x] Activate the Original Video Editing collection link (Drive folder supplied and verified).
 - [x] Activate the AI Video Creations collection link (Drive folder supplied and verified).
-- [ ] Activate the remaining three collection links — awaiting the user's Google Drive folder URLs for photography, design and marketing.
+- [x] Activate the Photography & Colour Grading collection link (Drive folder supplied and verified).
+- [ ] Activate the remaining two collection links — awaiting the user's Google Drive folder URLs for design and marketing.

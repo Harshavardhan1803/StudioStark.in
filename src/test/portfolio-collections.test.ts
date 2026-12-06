@@ -7,7 +7,8 @@ import type { Project } from "@/data/types";
 const ids: GalleryId[] = ["video-editing", "ai-video", "photography", "design", "marketing"];
 const videoEditingFolder = "https://drive.google.com/drive/folders/1LrCsUclDXWCj3dFzjcyTFkKDC-4MRXNd?usp=sharing";
 const aiVideoFolder = "https://drive.google.com/drive/folders/18mU3B0AFh1gXyxhChGPH5o4v88dfs6kb?usp=sharing";
-const configuredIds: GalleryId[] = ["video-editing", "ai-video"];
+const photographyFolder = "https://drive.google.com/drive/folders/1OuZuSd2o9D9sXNYu2qEUvfIYEpUb9T5l?usp=sharing";
+const configuredIds: GalleryId[] = ["video-editing", "ai-video", "photography"];
 const project: Project = {
   id: "test-edit", title: "Test edit", category: "video-editing", subcategory: "Edited Videos",
   projectType: "video", description: "", tools: [], before: "/before.jpg", after: "/after.jpg",
@@ -29,13 +30,17 @@ describe("Independent portfolio collections", () => {
     expect(portfolioCollections["ai-video"].folderUrl).toBe(aiVideoFolder);
     expect(collectionUrl("ai-video")).toBe(aiVideoFolder);
   });
+  it("opens the photography & colour grading collection in its own Drive folder", () => {
+    expect(portfolioCollections.photography.folderUrl).toBe(photographyFolder);
+    expect(collectionUrl("photography")).toBe(photographyFolder);
+  });
   it.each(ids.filter((id) => !configuredIds.includes(id)))("leaves %s inactive until its own folder link is provided", (id) => {
     expect(portfolioCollections[id].folderUrl).toBeNull();
     expect(collectionUrl(id)).toBeNull();
   });
   it("sends Drive-only categories to Drive, keeping the rest on the site", () => {
     expect(ids.filter((id) => isCollectionOnly(id))).toEqual(configuredIds);
-    expect(ids.filter((id) => !isCollectionOnly(id))).toEqual(["photography", "design", "marketing"]);
+    expect(ids.filter((id) => !isCollectionOnly(id))).toEqual(["design", "marketing"]);
   });
   it.each(ids)("resolves only %s's own collection", (id) => {
     expect(collectionUrl(id, configured())).toBe(`https://drive.google.com/drive/folders/test-${id}`);
