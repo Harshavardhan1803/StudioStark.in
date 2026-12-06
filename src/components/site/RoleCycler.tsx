@@ -37,7 +37,7 @@ export function RoleCycler() {
     return () => clearInterval(id);
   }, [playing]);
 
-  const role = heroRoles[index];
+  const role = heroRoles[index] ?? heroRoles[0];
   const variant = step % 3;
   const btn = "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground/60 transition-colors hover:bg-secondary hover:text-foreground";
   return (
