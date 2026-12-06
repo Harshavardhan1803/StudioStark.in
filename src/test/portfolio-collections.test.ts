@@ -68,3 +68,11 @@ describe("Independent portfolio collections", () => {
     expect(collectionUrl("ai-video", config)).toBeNull();
   });
 });
+
+describe("Content Creation & Digital Marketing", () => {
+  it("contains exactly six fictional projects with no Drive link", () => {
+    const g = galleries.find((x) => x.id === "marketing");
+    expect(g?.projects).toHaveLength(6);
+    expect(collectionUrl("marketing")).toBeNull();
+  });
+});
