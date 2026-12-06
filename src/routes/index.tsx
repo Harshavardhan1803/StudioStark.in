@@ -30,16 +30,15 @@ function Index() {
       <section className="relative overflow-x-clip overflow-y-hidden bg-background">
         <HeroPortrait />
         <HeroMotion />
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-[44%] hidden w-[18%] bg-linear-to-r from-background to-transparent lg:block" />
         <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pb-12 pt-32">
           <div className="relative z-10 max-w-2xl lg:max-w-[44%]">
             <RoleCycler />
             <h1
-              className="transition-transform duration-500 ease-out hover:translate-x-1 font-serif text-[2.6rem] leading-[1.02] tracking-tight text-foreground [text-wrap:balance] sm:text-6xl md:text-7xl lg:text-[4.25rem] xl:text-[5.25rem] 2xl:text-8xl"
+              className="transition-transform duration-500 ease-out hover:translate-x-1 font-serif text-[2.3rem] leading-[1.04] tracking-tight text-foreground [text-wrap:balance] sm:text-[3.3rem] md:text-[4rem] lg:text-[3.75rem] xl:text-[4.6rem] 2xl:text-[5.25rem]"
             >
               Where <em className="text-primary/80 transition-colors duration-500 hover:text-primary">Creativity</em><br />Meets Technology.
             </h1>
-            <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80">
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-foreground/80">
               Crafting visual stories, cinematic experiences and digital identities through creativity and technology.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
@@ -179,7 +178,7 @@ function HeroPortrait() {
   }, [reduce, mx, my]);
   return (
     <motion.img src={heroImg.url} alt="Studio Stark portrait with film reels and sage shapes" width={903} height={847} fetchPriority="high" decoding="async"
-      style={{ x, y, scale: 1.02 }}
-      className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[56%] origin-right object-cover object-left lg:block" />
+      style={{ x, y, scale: 1.02, maskImage: "linear-gradient(to right, transparent 0%, black 32%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 32%)" }}
+      className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[60%] origin-right object-cover object-left lg:block" />
   );
 }

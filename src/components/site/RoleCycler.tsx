@@ -1,14 +1,24 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { isSoundOn, onSoundChange, playSound, setSoundOn } from "@/lib/sound";
 import { heroRoles, nextRoleIndex } from "@/data/heroRoles";
 
-/** Signature role display: glitch-split entry, leaf sweep, soft upward reveal. */
+const ease = [0.22, 1, 0.36, 1] as const;
+/** Three alternating styles: letters drift up, mask reveal with light sweep, soft blur with a leaf. */
+const letter: Variants = {
+  enter: (v: number) => (v === 1 ? { y: "105%", opacity: 1, filter: "blur(0px)" } : { y: v === 0 ? 14 : 0, opacity: 0, filter: v === 2 ? "blur(6px)" : "blur(0px)" }),
+  show: (v: number) => ({ y: 0, opacity: 1, filter: "blur(0px)", transition: { duration: 0.7, ease } }),
+  leave: (v: number) => ({ y: v === 2 ? 0 : -16, opacity: 0, filter: v === 2 ? "blur(5px)" : "blur(1.5px)", transition: { duration: 0.45, ease } }),
+};
+const word: Variants = {
+  enter: {}, show: { transition: { staggerChildren: 0.025, delayChildren: 0.2 } }, leave: { transition: { staggerChildren: 0.018 } },
+};
+
 export function RoleCycler() {
   const [index, setIndex] = useState(0);
+  const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [leafKey, setLeafKey] = useState(0);
   const [sound, setSound] = useState(false);
 
   useEffect(() => {
@@ -21,47 +31,51 @@ export function RoleCycler() {
     if (!playing) return;
     const id = setInterval(() => {
       setIndex((i) => nextRoleIndex(i, heroRoles.length));
-      setLeafKey((k) => k + 1);
+      setStep((s) => s + 1);
       if (document.visibilityState === "visible") playSound("whoosh");
-    }, 2800);
+    }, 3200);
     return () => clearInterval(id);
   }, [playing]);
 
   const role = heroRoles[index];
-  const btn = "press flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-foreground/20 text-muted-foreground hover:border-primary hover:text-foreground";
+  const variant = step % 3;
+  const btn = "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground/60 transition-colors hover:bg-secondary hover:text-foreground";
   return (
-    <div className="mb-6 flex items-center gap-2">
-      <div className="relative h-8 w-[15.5rem] overflow-hidden sm:h-9 sm:w-[19rem]" aria-live="polite">
-        <AnimatePresence initial={false}>
-          <motion.span key={role} className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-sm font-semibold uppercase tracking-[0.3em] text-primary sm:text-base"
-            initial={{ opacity: 0, y: 14, clipPath: "inset(0 100% 0 0)" }}
-            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0% 0 0)", transition: { duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] } }}
-            exit={{ opacity: 0, y: -8, letterSpacing: "0.45em", transition: { duration: 0.3 } }}>
-            <span className="role-glitch" data-text={role}>{role}</span>
+    <div className="mb-5 flex items-center gap-1.5">
+      <div className="relative h-9 w-[17rem] overflow-hidden sm:h-10 sm:w-[23rem]" aria-live="polite">
+        <AnimatePresence initial={false} custom={variant}>
+          <motion.span key={`${role}-${step}`} variants={word} initial="enter" animate="show" exit="leave" custom={variant}
+            aria-label={role}
+            className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-lg font-bold uppercase tracking-[0.16em] text-primary/90 sm:text-2xl sm:tracking-[0.22em]">
+            {[...role].map((c, i) => (
+              <motion.span key={i} aria-hidden variants={letter} custom={variant} className="inline-block">{c === " " ? "\u00a0" : c}</motion.span>
+            ))}
           </motion.span>
         </AnimatePresence>
-        {leafKey > 0 && <Leaf key={leafKey} />}
+        {step > 0 && variant === 1 && (
+          <span key={`sweep-${step}`} aria-hidden className="animate-role-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-card/80 to-transparent" />
+        )}
+        {step > 0 && variant === 2 && <Leaf key={`leaf-${step}`} />}
       </div>
-      <button type="button" onClick={() => { setPlaying((p) => !p); playSound("tap"); }}
-        aria-label={playing ? "Pause role animation" : "Play role animation"} className={btn}>
-        {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+      <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause role animation" : "Play role animation"} className={btn}>
+        {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
       </button>
       <button type="button" onClick={() => { setSoundOn(!sound); if (!sound) setTimeout(() => playSound("click"), 40); }}
         aria-label={sound ? "Turn sound off" : "Turn sound on"} className={btn}>
-        {sound ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+        {sound ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
       </button>
     </div>
   );
 }
 
+/** Travels above the letters so it never covers the title. */
 function Leaf() {
   return (
-    <motion.svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute left-0 top-1 h-5 w-5 text-accent"
-      initial={{ x: -24, y: 6, rotate: -30, opacity: 0 }}
-      animate={{ x: 290, y: [6, -2, 8, 0], rotate: [-30, 20, -10, 40], opacity: [0, 1, 1, 0] }}
-      transition={{ duration: 1.1, ease: "easeInOut" }}>
+    <motion.svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute left-0 top-0 h-3.5 w-3.5 text-accent"
+      initial={{ x: -16, y: 2, rotate: -30, opacity: 0 }}
+      animate={{ x: 340, y: [2, -1, 1, -2], rotate: [-30, 15, -5, 30], opacity: [0, 0.9, 0.9, 0] }}
+      transition={{ duration: 1.3, ease: "easeInOut" }}>
       <path fill="currentColor" d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14Z" />
-      <path d="M5 19 15 9" stroke="var(--primary)" strokeWidth="1" opacity="0.5" fill="none" />
     </motion.svg>
   );
 }

@@ -155,10 +155,6 @@ h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: -0.02em; }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @utility animate-spin-slow { animation: spin-slow 40s linear infinite; }
 
-/* Hero role glitch: brief split on entry only */
-.role-glitch { position: relative; display: inline-block; }
-.role-glitch::before, .role-glitch::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-.role-glitch::before { color: var(--accent); animation: role-split-a 0.5s ease-out 0.2s 1; }
-.role-glitch::after { color: var(--muted-foreground); animation: role-split-b 0.5s ease-out 0.2s 1; }
-@keyframes role-split-a { 0% { opacity: .8; transform: translate(-3px,-1px); clip-path: inset(0 0 55% 0); } 100% { opacity: 0; transform: none; } }
-@keyframes role-split-b { 0% { opacity: .8; transform: translate(3px,1px); clip-path: inset(50% 0 0 0); } 100% { opacity: 0; transform: none; } }
+/* Hero role light sweep: one soft pass across the incoming title */
+@keyframes role-sweep { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
+@utility animate-role-sweep { animation: role-sweep 0.8s ease-out 1 both; }

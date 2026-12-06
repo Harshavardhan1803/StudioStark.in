@@ -41,13 +41,12 @@ export function playSound(kind: "whoosh" | "click" | "tap") {
     const src = ac.createBufferSource();
     src.buffer = buf;
     const filter = ac.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.Q.value = 1.2;
-    filter.frequency.setValueAtTime(500, t);
-    filter.frequency.exponentialRampToValueAtTime(2400, t + 0.4);
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(700, t);
+    filter.frequency.exponentialRampToValueAtTime(1400, t + 0.3);
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.05, t + 0.15);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+    gain.gain.exponentialRampToValueAtTime(0.012, t + 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
     src.connect(filter).connect(gain);
     src.start(t);
     src.stop(t + 0.5);
@@ -57,7 +56,7 @@ export function playSound(kind: "whoosh" | "click" | "tap") {
     osc.frequency.setValueAtTime(kind === "click" ? 880 : 660, t);
     osc.frequency.exponentialRampToValueAtTime(kind === "click" ? 520 : 440, t + 0.08);
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(kind === "click" ? 0.06 : 0.035, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(kind === "click" ? 0.018 : 0.012, t + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
     osc.connect(gain);
     osc.start(t);
