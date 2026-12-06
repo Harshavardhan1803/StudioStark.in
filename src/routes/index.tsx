@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
-import heroImg from "@/assets/studio_stark_hero_portrait.jpg.asset.json";
+import { imageAssets } from "@/data/imageAssets";
 import { Reveal, SectionHeading } from "@/components/site/Reveal";
 import { galleries } from "@/data/portfolio";
 import { processSteps } from "@/data/skills";
@@ -50,7 +50,7 @@ function Index() {
               </Link>
             </div>
           </div>
-          <img src={heroImg.url} alt="" aria-hidden width={903} height={847} loading="lazy" decoding="async" className="mt-12 h-auto w-full max-w-xl self-center rounded-[2rem] object-cover lg:hidden" />
+          <img src={imageAssets.studio_stark_hero_portrait} alt="" aria-hidden width={903} height={847} loading="lazy" decoding="async" className="mt-12 h-auto w-full max-w-xl self-center rounded-[2rem] object-cover lg:hidden" />
           <p className="mt-16 font-serif text-lg italic text-muted-foreground">Let's Create Something Amazing Together.</p>
         </div>
       </section>
@@ -177,7 +177,7 @@ function HeroPortrait() {
     return () => window.removeEventListener("pointermove", onMove);
   }, [reduce, mx, my]);
   return (
-    <motion.img src={heroImg.url} alt="Studio Stark portrait with film reels and sage shapes" width={903} height={847} fetchPriority="high" decoding="async"
+    <motion.img src={imageAssets.studio_stark_hero_portrait} alt="Studio Stark portrait with film reels and sage shapes" width={903} height={847} fetchPriority="high" decoding="async"
       style={{ x, y, scale: 1.02, maskImage: "linear-gradient(to right, transparent 0%, black 32%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 32%)" }}
       className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[60%] origin-right object-cover object-left lg:block" />
   );

@@ -37,3 +37,5 @@ use the editor.
 - Portfolio collections: configure each gallery's nullable Drive destination in `src/data/portfolioCollections.ts`; validate unique folder URLs before rendering external links, so placeholders cannot navigate. Keep project eligibility and comparison rules in `src/data/projectRules.ts` so gallery and dialog behavior stay consistent.
 - Hero UI sounds: Web Audio synthesized in src/lib/sound.ts, muted by default, sessionStorage preference; no audio files (keeps bundle light, no autoplay).
 - Theme: light/dark via .dark tokens in styles.css; class set pre-paint by themeInitScript (src/lib/theme.ts), saved in localStorage; switch uses View Transitions circle reveal. Use semantic tokens (bg-inverse for olive panels) so both themes work.
+
+- Self-hosted image delivery: keep recovered originals in public/media and reference their root-relative URLs through src/data/imageAssets.ts; retain CDN pointers and checksum manifest as provenance so external hosts need no Lovable asset proxy.

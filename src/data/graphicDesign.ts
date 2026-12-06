@@ -1,17 +1,5 @@
 import type { Project } from "./types";
-import cover from "../../public/media/graphic-design/nexora_logo_cover.jpg.asset.json";
-import stationery from "../../public/media/graphic-design/nexora_stationery.jpg.asset.json";
-import packaging from "../../public/media/graphic-design/nexora_packaging.jpg.asset.json";
-import eclat_cover from "../../public/media/graphic-design/eclat_cover.jpg.asset.json";
-import eclat_bottle from "../../public/media/graphic-design/eclat_bottle.jpg.asset.json";
-import eclat_box from "../../public/media/graphic-design/eclat_box.jpg.asset.json";
-import dream_cover from "../../public/media/graphic-design/dream_cover.jpg.asset.json";
-import dream_story from "../../public/media/graphic-design/dream_story.jpg.asset.json";
-import dream_identity from "../../public/media/graphic-design/dream_identity.jpg.asset.json";
-import type_cover from "../../public/media/graphic-design/type_cover.jpg.asset.json";
-import type_poster1 from "../../public/media/graphic-design/type_poster1.jpg.asset.json";
-import type_poster2 from "../../public/media/graphic-design/type_poster2.jpg.asset.json";
-import type_poster3 from "../../public/media/graphic-design/type_poster3.jpg.asset.json";
+import { imageAssets } from "./imageAssets";
 
 /**
  * Graphic & Product Design. subcategory: "Branding" | "Packaging Design" | "Social Media Design" |
@@ -25,7 +13,7 @@ export const graphicDesign: Project[] = [
     subcategory: "Branding",
     projectType: "image",
     description: "A complete visual identity exploring modern luxury through distinctive branding, refined typography and sophisticated design.",
-    thumbnail: cover.url,
+    thumbnail: imageAssets.nexora_logo_cover,
     tools: [],
     details: { Brand: "NEXORA", Industry: "Premium modern lifestyle", Type: "Concept project" },
     showcase: {
@@ -42,9 +30,9 @@ export const graphicDesign: Project[] = [
         { role: "Supporting", family: "Clean geometric sans", sample: "Dream Bigger.", style: "sans" },
       ],
       gallery: [
-        { src: cover.url, alt: "NEXORA gold monogram and wordmark on black paper", caption: "Logo — monogram, wordmark and tagline" },
-        { src: stationery.url, alt: "NEXORA black business cards, ivory letterhead and sealed envelope", caption: "Stationery — cards, letterhead and envelope" },
-        { src: packaging.url, alt: "NEXORA black gift box, shopping bag and fragrance bottle", caption: "Packaging concepts — box, bag and bottle" },
+        { src: imageAssets.nexora_logo_cover, alt: "NEXORA gold monogram and wordmark on black paper", caption: "Logo — monogram, wordmark and tagline" },
+        { src: imageAssets.nexora_stationery, alt: "NEXORA black business cards, ivory letterhead and sealed envelope", caption: "Stationery — cards, letterhead and envelope" },
+        { src: imageAssets.nexora_packaging, alt: "NEXORA black gift box, shopping bag and fragrance bottle", caption: "Packaging concepts — box, bag and bottle" },
       ],
     },
   },
@@ -55,7 +43,7 @@ export const graphicDesign: Project[] = [
     subcategory: "Packaging Design",
     projectType: "image",
     description: "A premium fragrance packaging concept combining refined typography, sophisticated materials and elegant visual presentation.",
-    thumbnail: eclat_cover.url,
+    thumbnail: imageAssets.eclat_cover,
     tools: [],
     details: { Brand: "ÉCLAT", Product: "Eau de parfum", Type: "Concept project" },
     showcase: {
@@ -71,9 +59,9 @@ export const graphicDesign: Project[] = [
         { role: "Product details", family: "Small-caps sans for labels and volume", sample: "Eau de Parfum · 50 ml", style: "sans" },
       ],
       gallery: [
-        { src: eclat_cover.url, alt: "ÉCLAT perfume bottle beside its black and beige box", caption: "Product mockup — bottle and box" },
-        { src: eclat_bottle.url, alt: "Sculpted ÉCLAT glass bottle with gold cap", caption: "Bottle design — sculpted glass and gold cap with logo placement" },
-        { src: eclat_box.url, alt: "Open ÉCLAT box with dieline and gold foil swatch", caption: "Packaging box — rigid box, dieline and foil finish" },
+        { src: imageAssets.eclat_cover, alt: "ÉCLAT perfume bottle beside its black and beige box", caption: "Product mockup — bottle and box" },
+        { src: imageAssets.eclat_bottle, alt: "Sculpted ÉCLAT glass bottle with gold cap", caption: "Bottle design — sculpted glass and gold cap with logo placement" },
+        { src: imageAssets.eclat_box, alt: "Open ÉCLAT box with dieline and gold foil swatch", caption: "Packaging box — rigid box, dieline and foil finish" },
       ],
     },
   },
@@ -84,7 +72,7 @@ export const graphicDesign: Project[] = [
     subcategory: "Social Media Design",
     projectType: "image",
     description: "A creative social media campaign exploring motivational storytelling through bold typography, engaging compositions and modern visual design.",
-    thumbnail: dream_cover.url,
+    thumbnail: imageAssets.dream_cover,
     tools: [],
     details: { Campaign: "DREAM BIGGER", Formats: "Instagram posts & stories", Type: "Concept project" },
     showcase: {
@@ -101,9 +89,9 @@ export const graphicDesign: Project[] = [
         { role: "Supporting", family: "Elegant serif for short captions", sample: "Start today.", style: "serif" },
       ],
       gallery: [
-        { src: dream_cover.url, alt: "Three DREAM BIGGER Instagram posts with sunset landscapes", caption: "Instagram posts — sunset series" },
-        { src: dream_story.url, alt: "Three Instagram stories reading Dream Bigger, Start Today, Keep Going", caption: "Instagram stories — Dream Bigger, Start Today, Keep Going" },
-        { src: dream_identity.url, alt: "DREAM BIGGER campaign identity board with templates, colours and type", caption: "Campaign identity — templates, colour and type system" },
+        { src: imageAssets.dream_cover, alt: "Three DREAM BIGGER Instagram posts with sunset landscapes", caption: "Instagram posts — sunset series" },
+        { src: imageAssets.dream_story, alt: "Three Instagram stories reading Dream Bigger, Start Today, Keep Going", caption: "Instagram stories — Dream Bigger, Start Today, Keep Going" },
+        { src: imageAssets.dream_identity, alt: "DREAM BIGGER campaign identity board with templates, colours and type", caption: "Campaign identity — templates, colour and type system" },
       ],
     },
   },
@@ -114,7 +102,7 @@ export const graphicDesign: Project[] = [
     subcategory: "Creative Typography",
     projectType: "image",
     description: "An experimental graphic design collection showcasing expressive typography, bold compositions and contemporary poster design.",
-    thumbnail: type_cover.url,
+    thumbnail: imageAssets.type_cover,
     tools: [],
     details: { Series: "TYPEVERSE", Posters: "3 concepts", Type: "Concept project" },
     showcase: {
@@ -130,10 +118,10 @@ export const graphicDesign: Project[] = [
         { role: "Contrast", family: "Outlined serif, rotated and repeated", sample: "Verse", style: "serif" },
       ],
       gallery: [
-        { src: type_cover.url, alt: "Three TYPEVERSE posters on a gallery wall", caption: "Final presentation — the series on the wall" },
-        { src: type_poster1.url, alt: "Poster with giant stacked black TYPE letters and a purple dot", caption: "No.01 — stacked, cropped type", portrait: true },
-        { src: type_poster2.url, alt: "Purple poster with repeated outlined VERSE lettering", caption: "No.02 — rhythm and repetition", portrait: true },
-        { src: type_poster3.url, alt: "Black poster with a huge white letter a and purple gradient", caption: "No.03 — a single form", portrait: true },
+        { src: imageAssets.type_cover, alt: "Three TYPEVERSE posters on a gallery wall", caption: "Final presentation — the series on the wall" },
+        { src: imageAssets.type_poster1, alt: "Poster with giant stacked black TYPE letters and a purple dot", caption: "No.01 — stacked, cropped type", portrait: true },
+        { src: imageAssets.type_poster2, alt: "Purple poster with repeated outlined VERSE lettering", caption: "No.02 — rhythm and repetition", portrait: true },
+        { src: imageAssets.type_poster3, alt: "Black poster with a huge white letter a and purple gradient", caption: "No.03 — a single form", portrait: true },
       ],
     },
   },

@@ -1,0 +1,128 @@
+[
+  {
+    "pointer": "src/assets/studio_stark_about_portrait.jpg.asset.json",
+    "url": "/media/portraits/studio_stark_about_portrait.jpg",
+    "sha256": "52c4784266c63564a222f91390ce2924b2de1284ef36bc66cc46eb717b68b1cd",
+    "bytes": 90464
+  },
+  {
+    "pointer": "src/assets/studio_stark_hero_portrait.jpg.asset.json",
+    "url": "/media/portraits/studio_stark_hero_portrait.jpg",
+    "sha256": "e9b0ba65c8fedf0ce32057bfd804e68984629bdfd31c49294cd256d45687d8d0",
+    "bytes": 169134
+  },
+  {
+    "pointer": "public/media/brand-marketing/marketing_reels.jpg.asset.json",
+    "url": "/media/brand-marketing/marketing_reels.jpg",
+    "sha256": "ba5c960db3cbe510a3596656b75280a74b1fd0c6c1dd098de47276a037ef7b75",
+    "bytes": 392888
+  },
+  {
+    "pointer": "public/media/brand-marketing/marketing_ads.jpg.asset.json",
+    "url": "/media/brand-marketing/marketing_ads.jpg",
+    "sha256": "a50b590767d6d018afee23d5890e0b9323037c80a48f878e1b0f4b766dd3b31f",
+    "bytes": 389008
+  },
+  {
+    "pointer": "public/media/brand-marketing/marketing_launch.jpg.asset.json",
+    "url": "/media/brand-marketing/marketing_launch.jpg",
+    "sha256": "43702fb28c079926697098695676acd0aea84b5edd2357bae03ad293f5faf997",
+    "bytes": 344345
+  },
+  {
+    "pointer": "public/media/brand-marketing/marketing_campaign.jpg.asset.json",
+    "url": "/media/brand-marketing/marketing_campaign.jpg",
+    "sha256": "f31ff6d759f5820d0c5832d14047230936c1456d695cb523576f0c24cd324635",
+    "bytes": 496434
+  },
+  {
+    "pointer": "public/media/brand-marketing/marketing_calendar.jpg.asset.json",
+    "url": "/media/brand-marketing/marketing_calendar.jpg",
+    "sha256": "bba647f932f97ec8a82ddf0195196f161abf62bda9e1f73c1e18490f953042a9",
+    "bytes": 448586
+  },
+  {
+    "pointer": "public/media/brand-marketing/marketing_story.jpg.asset.json",
+    "url": "/media/brand-marketing/marketing_story.jpg",
+    "sha256": "bd3b84c928326b65a51b59ae07bca45c6ef6ec70d382ef225b7b3a95adb71e9a",
+    "bytes": 425418
+  },
+  {
+    "pointer": "public/media/graphic-design/nexora_logo_cover.jpg.asset.json",
+    "url": "/media/graphic-design/nexora_logo_cover.jpg",
+    "sha256": "48a637ddce5648616fc6ee5a4cce134cab615981014ad8958f2738c7ec57a92f",
+    "bytes": 578944
+  },
+  {
+    "pointer": "public/media/graphic-design/nexora_packaging.jpg.asset.json",
+    "url": "/media/graphic-design/nexora_packaging.jpg",
+    "sha256": "20963d2159e3e96e889154b564f9374b529dc47464cf7831445b8646d2c13520",
+    "bytes": 290860
+  },
+  {
+    "pointer": "public/media/graphic-design/nexora_stationery.jpg.asset.json",
+    "url": "/media/graphic-design/nexora_stationery.jpg",
+    "sha256": "e919e26f4d26f4274c01d89e291d376f1946d3bafab04b2c188fcf3d0e94640a",
+    "bytes": 599388
+  },
+  {
+    "pointer": "public/media/graphic-design/eclat_cover.jpg.asset.json",
+    "url": "/media/graphic-design/eclat_cover.jpg",
+    "sha256": "df10a5e18207d6c9d663473c49cb321b3cf98cd3aa89927e1d6434fd772b0d0b",
+    "bytes": 399447
+  },
+  {
+    "pointer": "public/media/graphic-design/dream_identity.jpg.asset.json",
+    "url": "/media/graphic-design/dream_identity.jpg",
+    "sha256": "d99ebd02c8200ac1aa870f29db9e269524470aac854df0586d8563888932a1ee",
+    "bytes": 436049
+  },
+  {
+    "pointer": "public/media/graphic-design/type_poster2.jpg.asset.json",
+    "url": "/media/graphic-design/type_poster2.jpg",
+    "sha256": "5e12ee518d96679fc3889acb52d99c7ea21a0410015a580c3a58c3c0aa5b4468",
+    "bytes": 625700
+  },
+  {
+    "pointer": "public/media/graphic-design/eclat_bottle.jpg.asset.json",
+    "url": "/media/graphic-design/eclat_bottle.jpg",
+    "sha256": "bddf5d30605c662e56df5a1d57056fad6c752045a595cd7fe91c92aac15ae22f",
+    "bytes": 355382
+  },
+  {
+    "pointer": "public/media/graphic-design/type_poster3.jpg.asset.json",
+    "url": "/media/graphic-design/type_poster3.jpg",
+    "sha256": "55f920aaa5df6d7b4102601fbcff8f871ae6a5c4fa1a786fafbed2b798e7fbaa",
+    "bytes": 184123
+  },
+  {
+    "pointer": "public/media/graphic-design/type_poster1.jpg.asset.json",
+    "url": "/media/graphic-design/type_poster1.jpg",
+    "sha256": "e7a5b2d867fa3c59c11dbf8d793c653675bc36b8d51b2e43b5a5fd42d2a15c9c",
+    "bytes": 403792
+  },
+  {
+    "pointer": "public/media/graphic-design/type_cover.jpg.asset.json",
+    "url": "/media/graphic-design/type_cover.jpg",
+    "sha256": "66c32b532b9669cc08261a043215f9bea909f660fab8d350d0bab1ad4f59a4de",
+    "bytes": 282033
+  },
+  {
+    "pointer": "public/media/graphic-design/dream_story.jpg.asset.json",
+    "url": "/media/graphic-design/dream_story.jpg",
+    "sha256": "6e0fbe2b7346e1476ac30bc8e2e31d038088967346e2e31b1cf22837ef673413",
+    "bytes": 446995
+  },
+  {
+    "pointer": "public/media/graphic-design/dream_cover.jpg.asset.json",
+    "url": "/media/graphic-design/dream_cover.jpg",
+    "sha256": "d77b4053afea77507e7893d797b5e891ed960058a8a01d7f93dd3022a4b5970e",
+    "bytes": 436602
+  },
+  {
+    "pointer": "public/media/graphic-design/eclat_box.jpg.asset.json",
+    "url": "/media/graphic-design/eclat_box.jpg",
+    "sha256": "d9ed920091971b724c1896a637eb388a0f61ff595c7648e6540e56fc36fb7908",
+    "bytes": 477236
+  }
+]

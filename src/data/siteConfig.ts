@@ -1,4 +1,4 @@
-import aboutPortrait from "@/assets/studio_stark_about_portrait.jpg.asset.json";
+import { imageAssets } from "./imageAssets";
 
 /**
  * Edit your personal details here. Leave a value empty ("") to hide it on the site.
@@ -11,7 +11,7 @@ export const siteConfig = {
   intro:
     "An independent creative studio for video editing, AI-generated films, photography, design and digital marketing — crafted with care, finished with precision.",
   /** Portrait shown on the About page. */
-  portrait: aboutPortrait.url,
+  portrait: imageAssets.studio_stark_about_portrait,
   ownerName: "",
   available: true,
   availabilityText: "Available for new projects",
