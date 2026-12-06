@@ -24,7 +24,7 @@ function getCtx() {
 }
 
 /** Plays only when the visitor enabled sound; drops calls closer than 90ms to avoid overlap. */
-export function playSound(kind: "whoosh" | "click" | "tap") {
+export function playSound(kind: "whoosh" | "click" | "tap" | "dark" | "light") {
   if (!isSoundOn()) return;
   const now = performance.now();
   if (now - last < 90) return;
@@ -50,6 +50,23 @@ export function playSound(kind: "whoosh" | "click" | "tap") {
     src.connect(filter).connect(gain);
     src.start(t);
     src.stop(t + 0.5);
+  } else if (kind === "dark" || kind === "light") {
+    // Soft two-note glide: descending for dark, ascending chime for light.
+    const notes = kind === "dark" ? [440, 294] : [523, 784];
+    notes.forEach((f, i) => {
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      const s = t + i * 0.09;
+      o.type = kind === "dark" ? "triangle" : "sine";
+      o.frequency.setValueAtTime(f, s);
+      g.gain.setValueAtTime(0.0001, s);
+      g.gain.exponentialRampToValueAtTime(0.014, s + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, s + 0.35);
+      o.connect(g).connect(gain);
+      o.start(s);
+      o.stop(s + 0.4);
+    });
+    gain.gain.value = 1;
   } else {
     const osc = ac.createOscillator();
     osc.type = "sine";

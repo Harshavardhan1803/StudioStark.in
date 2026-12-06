@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Zap } from "lucide-react";
 import { useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const navItems = [
   { to: "/", label: "Home" },
@@ -47,6 +48,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <div className="flex items-center gap-2">
+        <ThemeToggle />
         <button aria-expanded={open} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}
           className="press relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-foreground/20 bg-background/60 backdrop-blur-md hover:bg-secondary lg:hidden">
           <span aria-hidden className="relative block h-3.5 w-5">
@@ -55,6 +58,7 @@ export function Header() {
             <span className={`absolute left-0 top-3 h-0.5 w-5 rounded bg-foreground transition-transform duration-300 ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
           </span>
         </button>
+        </div>
       </div>
       <AnimatePresence>
         {open && (

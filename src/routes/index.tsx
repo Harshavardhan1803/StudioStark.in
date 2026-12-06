@@ -74,7 +74,7 @@ function Index() {
             </Reveal>
           ))}
           <Reveal delay={0.3}>
-            <Link to="/tools" className="flex h-full flex-col justify-between rounded-[2rem] bg-primary p-8 text-primary-foreground shadow-card">
+            <Link to="/tools" className="flex h-full flex-col justify-between rounded-[2rem] bg-inverse p-8 text-inverse-foreground shadow-card">
               <span className="font-serif text-5xl opacity-60">+</span>
               <div className="mt-16"><h3 className="text-2xl">Tools & Technologies</h3><p className="mt-2 text-sm opacity-70">The software and AI behind the work.</p></div>
             </Link>
