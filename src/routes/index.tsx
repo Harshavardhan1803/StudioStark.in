@@ -7,6 +7,8 @@ import { Reveal, SectionHeading } from "@/components/site/Reveal";
 import { galleries } from "@/data/portfolio";
 import { processSteps } from "@/data/skills";
 import { siteConfig } from "@/data/siteConfig";
+import { RoleCycler } from "@/components/site/RoleCycler";
+import { playSound } from "@/lib/sound";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,26 +28,25 @@ function Index() {
   return (
     <>
       <section className="relative overflow-x-clip overflow-y-hidden bg-background">
-        <img src={heroImg.url} alt="Studio Stark portrait with film reels and sage shapes" width={903} height={847} fetchPriority="high" decoding="async"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[56%] object-cover object-left lg:block" />
+        <HeroPortrait />
         <HeroMotion />
         <div aria-hidden className="pointer-events-none absolute inset-y-0 left-[44%] hidden w-[18%] bg-linear-to-r from-background to-transparent lg:block" />
         <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pb-12 pt-32">
           <div className="relative z-10 max-w-2xl lg:max-w-[44%]">
-            <p className="mb-6 text-[0.65rem] font-medium sm:text-xs uppercase tracking-[0.3em] text-muted-foreground">Video Editor &nbsp;•&nbsp; AI Creator &nbsp;•&nbsp; Digital Designer</p>
+            <RoleCycler />
             <h1
-              className="font-serif text-[2.6rem] leading-[1.02] tracking-tight text-foreground [text-wrap:balance] sm:text-6xl md:text-7xl lg:text-[4.25rem] xl:text-[5.25rem] 2xl:text-8xl"
+              className="transition-transform duration-500 ease-out hover:translate-x-1 font-serif text-[2.6rem] leading-[1.02] tracking-tight text-foreground [text-wrap:balance] sm:text-6xl md:text-7xl lg:text-[4.25rem] xl:text-[5.25rem] 2xl:text-8xl"
             >
-              Where <em className="text-primary/80">Creativity</em><br />Meets Technology.
+              Where <em className="text-primary/80 transition-colors duration-500 hover:text-primary">Creativity</em><br />Meets Technology.
             </h1>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80">
               Crafting visual stories, cinematic experiences and digital identities through creativity and technology.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/portfolio" className="group inline-flex items-center gap-3 press rounded-full bg-primary px-7 py-4 text-primary-foreground shadow-card hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring  sm:px-8">
+              <Link to="/portfolio" onClick={() => playSound("click")} className="group inline-flex items-center gap-3 press rounded-full bg-primary px-7 py-4 text-primary-foreground shadow-card hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring  sm:px-8">
                 Explore My Work <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-              <Link to="/contact" className="group inline-flex items-center gap-3 rounded-full border border-foreground/40 bg-background/40 px-7 py-4 text-foreground backdrop-blur-sm press hover:border-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring  sm:px-8">
+              <Link to="/contact" onClick={() => playSound("click")} className="group inline-flex items-center gap-3 rounded-full border border-foreground/40 bg-background/40 px-7 py-4 text-foreground backdrop-blur-sm press hover:border-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring  sm:px-8">
                 Get in Touch <Mail className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" />
               </Link>
             </div>
@@ -160,5 +161,25 @@ function FilmStrip({ className }: { className?: string }) {
       ))}
       {[0, 1, 2, 3].map((i) => <rect key={i} x={8 + i * 48} y="12" width="40" height="16" rx="2" className="fill-accent" />)}
     </svg>
+  );
+}
+
+/** Desktop portrait with a very slight pointer parallax; static for touch and reduced motion. */
+function HeroPortrait() {
+  const reduce = useReducedMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(useTransform(mx, (v) => v * -10), { stiffness: 50, damping: 20 });
+  const y = useSpring(useTransform(my, (v) => v * -6), { stiffness: 50, damping: 20 });
+  useEffect(() => {
+    if (reduce || !window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches) return;
+    const onMove = (e: PointerEvent) => { mx.set(e.clientX / window.innerWidth - 0.5); my.set(e.clientY / window.innerHeight - 0.5); };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [reduce, mx, my]);
+  return (
+    <motion.img src={heroImg.url} alt="Studio Stark portrait with film reels and sage shapes" width={903} height={847} fetchPriority="high" decoding="async"
+      style={{ x, y, scale: 1.02 }}
+      className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[56%] origin-right object-cover object-left lg:block" />
   );
 }

@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Zap } from "lucide-react";
 import { useState } from "react";
+import { playSound } from "@/lib/sound";
 
 export const navItems = [
   { to: "/", label: "Home" },
@@ -35,7 +36,7 @@ export function Header() {
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-foreground/15 bg-background/60 p-1.5 backdrop-blur-md lg:flex">
           {navItems.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
+            <Link key={n.to} to={n.to} onClick={() => playSound("tap")} activeOptions={{ exact: n.to === "/" }}
               className="group relative rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground data-[status=active]:text-foreground">
               {isActive(n.to) && (
                 <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-secondary" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
@@ -47,7 +48,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <button aria-expanded={open} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}
+        <button aria-expanded={open} onClick={() => { setOpen(!open); playSound("tap"); }} aria-label={open ? "Close menu" : "Open menu"}
           className="press relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-foreground/20 bg-background/60 backdrop-blur-md hover:bg-secondary lg:hidden">
           <span aria-hidden className="relative block h-3.5 w-5">
             <span className={`absolute left-0 top-0 h-0.5 w-5 rounded bg-foreground transition-transform duration-300 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
@@ -64,7 +65,7 @@ export function Header() {
             className="mx-4 flex origin-top-right flex-col gap-1 rounded-3xl bg-card p-4 shadow-card sm:ml-auto sm:mr-6 sm:max-w-xs lg:hidden">
             {navItems.map((n, i) => (
               <motion.div key={n.to} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 + i * 0.04, duration: 0.35 }}>
-                <Link to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
+                <Link to={n.to} onClick={() => { setOpen(false); playSound("tap"); }} activeOptions={{ exact: n.to === "/" }}
                   className="block rounded-2xl px-4 py-3 font-serif text-lg transition-colors hover:bg-secondary/60 data-[status=active]:bg-secondary">{n.label}</Link>
               </motion.div>
             ))}
