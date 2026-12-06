@@ -6,7 +6,8 @@ function Label({ children }: { children: string }) {
 
 export function BrandShowcaseView({ showcase, title }: { showcase: BrandShowcase; title: string }) {
   // The first gallery image (logo) is the dialog's cover, so it is not repeated here.
-  const rest = showcase.gallery.slice(1);
+  const rest = showcase.gallery.slice(1).filter((g) => !g.portrait);
+  const posters = showcase.gallery.slice(1).filter((g) => g.portrait);
   return (
     <div className="space-y-10 border-t border-border pt-8">
       <p className="rounded-2xl bg-secondary px-4 py-3 text-sm text-muted-foreground">{showcase.note}</p>
@@ -51,6 +52,19 @@ export function BrandShowcaseView({ showcase, title }: { showcase: BrandShowcase
           <figcaption className="mt-2 text-sm text-muted-foreground">{g.caption}</figcaption>
         </figure>
       ))}
+
+      {posters.length > 0 && (
+        <div><Label>Posters</Label>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {posters.map((g) => (
+              <figure key={g.src} className="min-w-0">
+                <img src={g.src} alt={g.alt} loading="lazy" width={1104} height={1472} className="aspect-[3/4] w-full rounded-2xl object-cover" />
+                <figcaption className="mt-2 text-sm text-muted-foreground">{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

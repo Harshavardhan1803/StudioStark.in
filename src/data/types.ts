@@ -30,5 +30,5 @@ export interface BrandShowcase {
   personality?: string[];
   palette: { name: string; hex: string; ink: string }[];
   typography: { role: string; family: string; sample: string; style: "serif" | "sans" }[];
-  gallery: { src: string; alt: string; caption: string }[];
+  gallery: { src: string; alt: string; caption: string; portrait?: boolean }[];
 }
