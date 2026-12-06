@@ -2,11 +2,12 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import type { Project } from "@/data/types";
 import { canShowComparison } from "@/data/projectRules";
 import { BeforeAfter } from "./BeforeAfter";
+import { BrandShowcaseView } from "./BrandShowcase";
 
 export function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
   return (
     <Dialog open={!!project} onOpenChange={(o) => { if (!o) onClose(); }}>
-      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto rounded-3xl bg-card p-0 duration-500 data-[state=open]:zoom-in-90 data-[state=open]:slide-in-from-bottom-4">
+      <DialogContent className="max-h-[92vh] max-w-5xl overflow-y-auto rounded-3xl bg-card p-0 duration-500 data-[state=open]:zoom-in-90 data-[state=open]:slide-in-from-bottom-4">
         {project && (
           <>
             <div className="bg-secondary">
@@ -24,6 +25,7 @@ export function ProjectDialog({ project, onClose }: { project: Project | null; o
                 <DialogTitle className="mt-2 font-serif text-3xl font-normal md:text-4xl">{project.title}</DialogTitle>
                 <DialogDescription className="mt-3 text-base">{project.description}</DialogDescription>
               </div>
+              {project.showcase && <BrandShowcaseView showcase={project.showcase} title={project.title} />}
               {project.tools.length > 0 && (
                 <div>
                   <h4 className="mb-2 text-sm font-medium">Software & tools</h4>

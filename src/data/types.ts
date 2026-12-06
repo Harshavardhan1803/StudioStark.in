@@ -19,4 +19,16 @@ export interface Project {
   tools: string[];
   workflow?: string;
   details?: Record<string, string>;
+  /** Optional brand-identity showcase shown in the project dialog */
+  showcase?: BrandShowcase;
+}
+
+export interface BrandShowcase {
+  /** Plain statement shown in the dialog, e.g. that this is a fictional concept */
+  note: string;
+  tagline?: string;
+  personality?: string[];
+  palette: { name: string; hex: string; ink: string }[];
+  typography: { role: string; family: string; sample: string; style: "serif" | "sans" }[];
+  gallery: { src: string; alt: string; caption: string }[];
 }

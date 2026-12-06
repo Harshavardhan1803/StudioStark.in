@@ -46,7 +46,7 @@ export const galleries: Gallery[] = [
     letter: "D",
     title: "Graphic & Product Design",
     blurb: "Posters, identities, mockups and AI-assisted product concepts.",
-    subcategories: ["Poster Design", "Brand Identity", "Product Mockups", "Packaging Concepts", "Advertising Graphics", "Social Media Designs", "AI-Assisted Product Concepts"],
+    subcategories: ["Branding", "Poster Design", "Product Mockups", "Packaging Concepts", "Advertising Graphics", "Social Media Designs", "AI-Assisted Product Concepts"],
     projects: projectsForGallery("design", graphicDesign),
   },
   {
